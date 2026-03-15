@@ -1,0 +1,44 @@
+### Basics
+stage: sft
+do_train: true
+do_eval: true
+
+### Model Choices
+model_name_or_path: Qwen/Qwen2.5-1.5B-Instruct
+
+### Datasets
+dataset: medquad_alpaca_train
+eval_dataset: medquad_alpaca_dev
+dataset_dir: data
+template: alpaca
+
+### Hyperparameters (for RTX5080 Laptop)
+finetuning_type: lora
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+
+quantization_bit: 4
+
+### Batch and RAM control
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+per_device_eval_batch_size: 1
+
+### Optimization
+learning_rate: 2.0e-4
+num_train_epochs: 2
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+
+### Others
+logging_steps: 50
+save_steps: 500
+save_total_limit: 2
+eval_strategy: steps
+eval_steps: 500
+
+fp16: true
+
+### Smoke Test ONLY
+# max_steps: 1

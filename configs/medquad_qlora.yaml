@@ -1,0 +1,58 @@
+### Basics
+stage: sft
+do_train: true
+do_eval: true
+
+### Model
+model_name_or_path: Qwen/Qwen2.5-1.5B-Instruct
+
+### Dataset
+dataset: medquad_alpaca_train
+eval_dataset: medquad_alpaca_dev
+dataset_dir: data
+template: alpaca
+
+### Output / Logging
+output_dir: outputs/qwen2.5-1.5b-medquad-qlora
+logging_dir: outputs/qwen2.5-1.5b-medquad-qlora/logs
+overwrite_output_dir: true
+
+### Fine-tuning (QLoRA = LoRA + 4bit)
+finetuning_type: lora
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+# lora_target: all   # 先不强制，保持与你LoRA实验一致；需要再开
+
+# Key: enable 4-bit quantization (this is what makes it "QLoRA")
+quantization_bit: 4
+
+### Memory / Throughput (RTX 5080 Laptop 16GB)
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+per_device_eval_batch_size: 1
+gradient_checkpointing: true
+
+### Optim
+learning_rate: 2.0e-4
+num_train_epochs: 1
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+weight_decay: 0.0
+max_grad_norm: 1.0
+
+### Eval / Save / Log
+logging_steps: 50
+save_strategy: steps
+save_steps: 500
+save_total_limit: 2
+
+eval_strategy: steps
+eval_steps: 500
+
+### Precision
+fp16: true
+# bf16: true   # 如果你确认 5080 + 你的PyTorch/驱动下 bf16 更稳，再改；先不动保证公平
+
+### Repro
+seed: 42
