@@ -1,0 +1,24 @@
+# python
+__pycache__/
+*.pyc
+.idea/
+
+# virtual env
+.venv/
+env/
+
+# training outputs
+outputs/
+results/
+
+# datasets
+data/
+
+# llama factory cache
+*.ckpt
+*.bin
+*.pt
+
+# OS
+.DS_Store
+Thumbs.db
