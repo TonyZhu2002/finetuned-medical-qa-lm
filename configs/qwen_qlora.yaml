@@ -1,0 +1,50 @@
+# ===== Model =====
+model_name_or_path: models/qwen2.5-1.5b-instruct
+
+# ===== Stage =====
+stage: sft
+do_train: true
+do_eval: true
+
+# ===== Dataset =====
+dataset: medquad_structured
+dataset_dir: data
+val_size: 0.1
+template: qwen
+cutoff_len: 2048
+
+# ===== QLoRA / 4-bit =====
+quantization_bit: 4
+quantization_type: nf4
+
+# ===== LoRA =====
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: q_proj,k_proj,v_proj,o_proj
+
+# ===== Optimization =====
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 1e-4
+num_train_epochs: 3
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+weight_decay: 0.01
+fp16: true
+
+# ===== Logging / Saving / Eval =====
+logging_steps: 10
+save_steps: 500
+eval_steps: 500
+eval_strategy: steps
+save_strategy: steps
+save_total_limit: 2
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false
+disable_tqdm: false
+
+# ===== Output =====
+output_dir: output/qwen2.5-1.5b-qlora
